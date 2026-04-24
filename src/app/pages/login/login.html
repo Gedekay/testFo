@@ -1,0 +1,74 @@
+<div class="min-h-screen bg-[#F0F4F8] flex items-center justify-center p-6 relative overflow-hidden font-sans">
+  
+  <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-blue-400/30 rounded-full blur-[120px] animate-pulse"></div>
+  <div class="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-indigo-300/20 rounded-full blur-[150px]"></div>
+
+  <div class="relative w-full max-w-5xl bg-white/70 backdrop-blur-3xl border border-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-[2.5rem] flex flex-col md:flex-row overflow-hidden min-h-[600px]">
+    
+    <div class="w-full md:w-1/2 p-14 flex flex-col justify-center relative z-10">
+      
+      <div class="mb-10 flex items-center gap-2">
+        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <span class="text-xl font-bold text-slate-800 tracking-tight">Dragon Force<span class="text-blue-600">Admin</span></span>
+      </div>
+
+      <h2 class="text-4xl font-bold text-slate-900 mb-2">Welcome Back</h2>
+      <p class="text-slate-500 mb-10">Please enter your details to sign in.</p>
+
+      <form class="space-y-6">
+        <div class="space-y-2">
+          <label class="text-sm font-semibold text-slate-700 ml-1">username</label>
+          <div class="relative group">
+            <input 
+              [(ngModel)]="username" name="username" type="text" placeholder="admin@nexus.com" 
+              class="w-full px-5 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-300 placeholder-slate-400 text-slate-700 shadow-sm"
+            >
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center px-1">
+            <label class="text-sm font-semibold text-slate-700">Password</label>
+          </div>
+          <input 
+            [(ngModel)]="password" name="password" type="password" placeholder="••••••••" 
+            class="w-full px-5 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all duration-300 placeholder-slate-400 text-slate-700 shadow-sm"
+          >
+        </div>
+
+        
+
+        <button 
+          (click)="login()" 
+          class="w-full py-4 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-slate-200 hover:shadow-blue-200 transform hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]"
+        >
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+
+    <div class="hidden md:flex md:w-1/2 bg-gradient-to-br from-blue-600 to-indigo-700 p-12 relative items-center justify-center overflow-hidden">
+      <div class="absolute w-[400px] h-[400px] bg-white/10 rounded-full -top-20 -right-20 blur-2xl"></div>
+      <div class="absolute w-[300px] h-[300px] bg-blue-400/20 rounded-full -bottom-10 -left-10 blur-3xl"></div>
+      
+      <div class="relative z-10 text-center text-white">
+        <div class="inline-block p-4 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 mb-8 shadow-2xl">
+           <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+           </svg>
+        </div>
+        <h3 class="text-3xl font-bold mb-4">Analytics & Control</h3>
+        <p class="text-blue-100 text-lg font-light leading-relaxed max-w-xs mx-auto">
+          Manage your enterprise resources with real-time data visualization.
+        </p>
+      </div>
+
+      <div class="absolute bottom-8 right-8 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full">
+        <span class="text-xs font-medium text-blue-50">Enterprise v4.2</span>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,95 @@
+<div class="space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-800 tracking-tight">Historique des Courses</h2>
+      <p class="text-sm text-slate-500">Suivi en temps réel de l'activité logistique.</p>
+    </div>
+
+    <div class="flex items-center gap-3 bg-white border border-slate-200 p-1.5 rounded-2xl shadow-sm">
+      <label class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-3">Statut</label>
+      <select 
+        (change)="setFilter($event)" 
+        class="bg-slate-50 border-none text-sm font-semibold text-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500/20 transition-all cursor-pointer py-2 pr-10">
+        <option value="">Tous les trajets</option>
+        <option value="pending">⏳ En attente</option>
+        <option value="ongoing">🚀 En cours</option>
+        <option value="completed">✅ Terminées</option>
+        <option value="cancelled">❌ Annulées</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bg-white/70 backdrop-blur-md border border-slate-200 rounded-[2rem] shadow-xl shadow-slate-200/40 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/50 border-b border-slate-200">
+            <th class="px-6 py-5 text-[11px] uppercase font-bold text-slate-400 tracking-widest">ID / Trajet</th>
+            <th class="px-6 py-5 text-[11px] uppercase font-bold text-slate-400 tracking-widest text-center">Économie</th>
+            <th class="px-6 py-5 text-[11px] uppercase font-bold text-slate-400 tracking-widest text-center">Durée</th>
+            <th class="px-6 py-5 text-[11px] uppercase font-bold text-slate-400 tracking-widest text-center">État</th>
+            <th class="px-6 py-5 text-[11px] uppercase font-bold text-slate-400 tracking-widest">Intervenants</th>
+          </tr>
+        </thead>
+        
+        <tbody class="divide-y divide-slate-100">
+          <tr *ngFor="let c of filteredCourses()" class="hover:bg-blue-50/20 transition-colors group">
+            
+            <td class="px-6 py-5">
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">#{{ c.id }}</span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                    <span class="text-xs font-medium text-slate-600 italic">{{ c.depart_lat.toFixed(3) }}, {{ c.depart_long.toFixed(3) }}</span>
+                  </div>
+                  <div class="ml-[3px] border-l border-dashed border-slate-300 h-3 my-0.5"></div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                    <span class="text-xs font-medium text-slate-600 italic">{{ c.arrivee_lat.toFixed(3) }}, {{ c.arrivee_long.toFixed(3) }}</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <td class="px-6 py-5 text-center">
+              <span class="text-sm font-bold text-slate-800">{{ c.prix }} $</span>
+            </td>
+
+            <td class="px-6 py-5 text-center">
+              <div class="inline-flex items-center gap-1.5 text-slate-500 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor font-light"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                {{ c.duree }} min
+              </div>
+            </td>
+
+            <td class="px-6 py-5 text-center">
+              <span [ngClass]="{
+                'bg-emerald-50 text-emerald-600 border-emerald-100': c.status === 'completed',
+                'bg-rose-50 text-rose-600 border-rose-100': c.status === 'cancelled',
+                'bg-blue-50 text-blue-600 border-blue-100': c.status === 'ongoing',
+                'bg-amber-50 text-amber-600 border-amber-100': c.status === 'pending'
+              }" class="px-3 py-1.5 rounded-xl border text-[11px] font-bold uppercase tracking-wider inline-block min-w-[100px]">
+                {{ c.status }}
+              </span>
+            </td>
+
+            <td class="px-6 py-5">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-slate-400 w-12">DRIVER</span>
+                  <span class="text-sm font-semibold text-blue-600">{{ c.driver?.fullname || '---' }}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-slate-400 w-12">CLIENT</span>
+                  <span class="text-sm font-semibold text-slate-700">{{ c.client?.fullname || '---' }}</span>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
